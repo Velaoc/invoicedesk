@@ -1,0 +1,62 @@
+{
+  "name": "InvoiceDesk",
+  "purpose": "Invoicing for a freelancer: manage clients, build invoices with line items and automatic totals, track draft/sent/paid status, and see outstanding amounts on a dashboard.",
+  "actors": [
+    "Freelancer (owner, signs in)",
+    "Client (receives invoices; no login needed)"
+  ],
+  "entities": [
+    {
+      "name": "Client",
+      "relationships": [
+        "has many invoices"
+      ]
+    },
+    {
+      "name": "Invoice",
+      "relationships": [
+        "belongs to a client",
+        "has many line items",
+        "status is draft, sent, or paid",
+        "has issue date, due date, and number"
+      ]
+    },
+    {
+      "name": "LineItem",
+      "relationships": [
+        "belongs to an invoice",
+        "has description, quantity, unit price; amount = quantity x unit price"
+      ]
+    }
+  ],
+  "workflows": [
+    {
+      "name": "Manage clients",
+      "description": "Create and edit clients with name and contact details."
+    },
+    {
+      "name": "Create invoice",
+      "description": "Pick a client, add line items with quantities and prices; totals compute from the server; new invoices start as draft."
+    },
+    {
+      "name": "Send invoice",
+      "description": "Mark a draft invoice as sent; the demo email adapter records delivery and the real SMTP configuration is stubbed and documented."
+    },
+    {
+      "name": "Record payment",
+      "description": "Mark a sent invoice as paid with a paid-on date."
+    },
+    {
+      "name": "View dashboard",
+      "description": "Show outstanding balance (sent, unpaid), overdue total, and invoice counts by status."
+    }
+  ],
+  "modules": null,
+  "integrations": [
+    {
+      "name": "email",
+      "demo_adapter": true
+    }
+  ],
+  "seed_demo": "Three clients (e.g. a design studio, a coffee shop, a software startup); invoices in draft, sent, and paid states with realistic line items (design hours, consulting days, retainer); the dashboard shows meaningful outstanding and overdue totals."
+}
